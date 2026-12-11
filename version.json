@@ -1,0 +1,13 @@
+{
+  "versionCode": 48,
+  "versionName": "48.0",
+  "changelog": "Media3 1.11.1 + وحدة DASH + إصلاح Fallback (خطأ ExoPlayer → محرك ويب مرة واحدة) + نظام تحديث آمن",
+  "apkUrl": "https://github.com/USERNAME/REPO/releases/download/v48.0/FreeIPTV-v48.apk",
+  "sha256": "PUT_SHA256_OF_APK_HERE",
+  "windows": {
+    "version": "48.0",
+    "url": "https://github.com/USERNAME/REPO/releases/download/v48.0/FreeIPTV-Windows-v48.zip",
+    "sha256": "PUT_SHA256_OF_WINDOWS_ZIP_HERE",
+    "changelog": "نفس تغييرات v48 + تضمين Assets في النشر"
+  }
+}
