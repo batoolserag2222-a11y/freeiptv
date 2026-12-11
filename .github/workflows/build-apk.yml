@@ -10,8 +10,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with: { gradle-version: '8.14' }
       - name: Decode keystore
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
-        env: { KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }} }
+        if: secrets.KEYSTORE_BASE64 != ''
+        env:
+        KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+         
         run: echo "$KEYSTORE_BASE64" | base64 -d > /tmp/freeiptv.keystore
       - name: Build signed Release APK
         if: ${{ secrets.KEYSTORE_BASE64 != '' }}
