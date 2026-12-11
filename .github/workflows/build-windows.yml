@@ -1,0 +1,15 @@
+name: Build Windows
+on: { workflow_dispatch: }
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - name: Publish portable app
+        run: dotnet publish windows/FreeIPTV.Windows.csproj -c Release -r win-x64 --self-contained true -o publish
+      - name: Zip
+        run: Compress-Archive -Path publish\* -DestinationPath FreeIPTV-Windows-v48.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: FreeIPTV-Windows-v48, path: FreeIPTV-Windows-v48.zip }
